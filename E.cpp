@@ -1,23 +1,21 @@
+
 #include <algorithm>
 #include <iostream>
 #include <vector>
+
 int main() {
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(0);
   std::cout.tie(0);
   int n;
   std::cin >> n;
-  std::vector<int> a;
-  std::vector<int> b;
+  std::vector<int> a(n);
+  std::vector<int> b(n);
   for (int i = 0; i < n; i++) {
-    int p;
-    std::cin >> p;
-    a.push_back(p);
+    std::cin >> a[i];
   }
   for (int i = 0; i < n; i++) {
-    int p;
-    std::cin >> p;
-    b.push_back(p);
+    std::cin >> b[i];
   }
   int q;
   std::cin >> q;
