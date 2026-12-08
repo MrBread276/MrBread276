@@ -1,6 +1,7 @@
 #include <cstdint>
 #include <iostream>
 #include <vector>
+
 int main() {
   const int c8 = 8;
   const int c255 = 255;
@@ -9,18 +10,16 @@ int main() {
   std::cin.tie(0);
   int n;
   std::cin >> n;
-  std::vector<uint64_t> arr;
+  std::vector<uint64_t> arr(n);
   std::vector<uint64_t> buf(n);
   for (int i = 0; i < n; i++) {
-    uint64_t x;
-    std::cin >> x;
-    arr.push_back(x);
+    std::cin >> arr[i];
   }
   for (int i = 0; i < c8; i++) {
     int shift = c8 * i;
     size_t bucklen[c256] = {0};
-    for (int i = 0; i < n; i++) {
-      bucklen[(arr[i] >> shift) & c255]++;
+    for (int j = 0; j < n; j++) {
+      bucklen[(arr[j] >> shift) & c255]++;
     }
     size_t start[c256];
     start[0] = 0;
