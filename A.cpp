@@ -3,6 +3,7 @@
 #include <iostream>
 #include <stack>
 #include <vector>
+
 std::vector<std::vector<std::pair<long long, int>>> table;
 std::vector<int> a;
 
