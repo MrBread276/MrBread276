@@ -1,12 +1,13 @@
+
 #include <iostream>
 #include <string>
 #include <utility>
 #include <vector>
+
 int main() {
   std::string s;
   std::string t;
   std::cin >> s >> t;
-  t += '1';
   std::vector<std::pair<bool, char>> a;
   std::vector<int> idx;
   for (size_t i = 0; i < s.size(); i++) {
@@ -24,12 +25,12 @@ int main() {
     }
     size_t u = 0;
     for (size_t i = 0; i < s.size(); i++) {
-      if (a[i].first && t[u] == a[i].second) {
+      if (a[i].first && u < t.size() && t[u] == a[i].second) {
         u++;
       }
       a[i].first = true;
     }
-    if (u == t.size() - 1) {
+    if (u == t.size()) {
       l = m;
     } else {
       r = m;
@@ -40,12 +41,12 @@ int main() {
   }
   size_t u = 0;
   for (size_t i = 0; i < s.size(); i++) {
-    if (a[i].first && t[u] == a[i].second) {
+    if (a[i].first && u < t.size() && t[u] == a[i].second) {
       u++;
     }
     a[i].first = true;
   }
-  if (u == t.size() - 1) {
+  if (u == t.size()) {
     std::cout << r + 1;
   } else {
     for (int i = 0; i <= l; i++) {
@@ -53,11 +54,11 @@ int main() {
     }
     u = 0;
     for (size_t i = 0; i < s.size(); i++) {
-      if (a[i].first && t[u] == a[i].second) {
+      if (a[i].first && u < t.size() && t[u] == a[i].second) {
         u++;
       }
     }
-    if (u == t.size() - 1) {
+    if (u == t.size()) {
       std::cout << l + 1;
     } else {
       std::cout << 0;
